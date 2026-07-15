@@ -45,7 +45,7 @@ export interface HookDef {
 	enabled: boolean;
 }
 
-export type ProviderKind = "openai" | "anthropic" | "google" | "openrouter" | "ollama" | "llamacpp";
+export type ProviderKind = "openai" | "anthropic" | "google" | "openrouter" | "ollama" | "llamacpp" | "litellm";
 
 /** Where a model can be served from: API provider kinds + OAuth account kinds. */
 export type ModelKind = ProviderKind | "claude-code" | "codex" | "antigravity";
@@ -303,6 +303,7 @@ export const PROVIDER_PRESETS: Record<ProviderKind, { label: string; baseUrl: st
 	openrouter: { label: "OpenRouter", baseUrl: "https://openrouter.ai/api/v1", needsKey: true },
 	ollama: { label: "Ollama", baseUrl: "http://localhost:11434/v1", needsKey: false },
 	llamacpp: { label: "llama.cpp", baseUrl: "http://localhost:8080/v1", needsKey: false },
+	litellm: { label: "LiteLLM", baseUrl: "http://localhost:4000/v1", needsKey: true },
 };
 
 const KEY = "ocursor.features";
